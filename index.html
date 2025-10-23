@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Objects & Async Programming</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    h2 {
+      color: #333;
+      margin-top: 30px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    input {
+      padding: 8px;
+      margin: 5px 0;
+      width: 250px;
+    }
+    #output {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+    hr {
+      margin: 25px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Activity</h1>
+
+  <!-- ======================= -->
+  <h2>I. JavaScript Objects</h2>
+  <p>Open your console (Ctrl + Shift + J) to see the outputs.</p>
+  <button onclick="showObjects()">Show All Objects</button>
+  <button onclick="addPush()">Push Example</button>
+  <button onclick="addUnshift()">Unshift Example</button>
+  <button onclick="filterStudents()">Filter Example</button>
+  <button onclick="mapStudents()">Map Example</button>
+  <button onclick="reduceStudents()">Reduce Example</button>
+  <button onclick="someStudents()">Some Example</button>
+  <button onclick="everyStudents()">Every Example</button>
+
+  <hr>
+
+  <!-- ======================= -->
+  <h2>II. Asynchronous Programming (Promises)</h2>
+  <input id="nameInput" type="text" placeholder="Enter name or number" />
+  <br>
+  <button onclick="greetUser()">A. Greet Immediately</button>
+  <button onclick="greetUserDelay5()">B. Greet after 5s</button>
+  <button onclick="greetUserDelay7()">C. Greet after 7s</button>
+  <button onclick="greetUppercase()">D. Uppercase</button>
+  <button onclick="greetUppercaseLength()">E. Uppercase + Length</button>
+  <button onclick="greetReversed()">F. Reverse Name</button>
+  <button onclick="squareNumber()">G. Square Number</button>
+  <button onclick="cubeNumber()">H. Cube Number</button>
+  <button onclick="checkNumberRange()">I. 1–10 Range Check</button>
+
+  <div id="output"></div>
+
+  <script>
+    // =============================================
+    // I. JAVASCRIPT OBJECTS
+    // =============================================
+
+    const students = [
+      { name: "Alex", age: 20, course: "IT" },
+      { name: "Bella", age: 22, course: "CS" },
+      { name: "Chris", age: 19, course: "IS" },
+      { name: "Dana", age: 21, course: "SE" },
+      { name: "Eli", age: 23, course: "DS" }
+    ];
+
+    function showObjects() {
+      console.log("All Students:");
+      students.forEach(student => console.log(student));
+    }
+
+    function addPush() {
+      students.push({ name: "Finn", age: 24, course: "IT" });
+      console.log("After push:", students);
+    }
+
+    function addUnshift() {
+      students.unshift({ name: "Gail", age: 18, course: "CS" });
+      console.log("After unshift:", students);
+    }
+
+    function filterStudents() {
+      const filtered = students.filter(student => student.age > 20);
+      console.log("Filtered:", filtered);
+    }
+
+    function mapStudents() {
+      const names = students.map(student => student.name);
+      console.log("Names:", names);
+    }
+
+    function reduceStudents() {
+      const totalAge = students.reduce((sum, s) => sum + s.age, 0);
+      console.log("Total Age:", totalAge);
+    }
+
+    function someStudents() {
+      const hasIT = students.some(s => s.course === "IT");
+      console.log("Has IT student?", hasIT);
+    }
+
+    function everyStudents() {
+      const allAdults = students.every(s => s.age >= 18);
+      console.log("All are adults?", allAdults);
+    }
+
+    // =============================================
+    // II. ASYNCHRONOUS PROGRAMMING
+    // =============================================
+
+    const output = document.getElementById("output");
+
+    function greetUser() {
+      const name = document.getElementById("nameInput").value;
+
+      new Promise((resolve, reject) => {
+        if (name === "") reject("Name field is empty!");
+        else resolve(name);
+      })
+      .then(name => output.textContent = `Good day, ${name}!`)
+      .catch(err => output.textContent = err);
+    }
+
+    function greetUserDelay5() {
+      const name = document.getElementById("nameInput").value;
+
+      new Promise((resolve, reject) => {
+        if (name === "") reject("Name field is empty!");
+        else setTimeout(() => resolve(name), 5000);
+      })
+      .then(name => output.textContent = `Good day, ${name}!`)
+      .catch(err => output.textContent = err);
+    }
+
+    function greetUserDelay7() {
+      const name = document.getElementById("nameInput").value;
+
+      new Promise((resolve, reject) => {
+        if (name === "") reject("Name field is empty!");
+        else setTimeout(() => resolve(name), 7000);
+      })
+      .then(name => output.textContent = `Good day, ${name}!`)
+      .catch(err => output.textContent = err);
+    }
+
+    function greetUppercase() {
+      const name = document.getElementById("nameInput").value;
+
+      new Promise((resolve, reject) => {
+        if (name === "") reject("Name field is empty!");
+        else resolve(name.toUpperCase());
+      })
+      .then(name => output.textContent = `Good day, ${name}!`)
+      .catch(err => output.textContent = err);
+    }
+
+    function greetUppercaseLength() {
+      const name = document.getElementById("nameInput").value;
+
+      new Promise((resolve, reject) => {
+        if (name === "" || name.length < 5)
+          reject("Name must be at least 5 characters long!");
+        else resolve(name.toUpperCase());
+      })
+      .then(name => output.textContent = `Good day, ${name}!`)
+      .catch(err => output.textContent = err);
+    }
+
+    function greetReversed() {
+      const name = document.getElementById("nameInput").value;
+
+      new Promise((resolve, reject) => {
+        if (name === "" || name.length < 5)
+          reject("Name must be at least 5 characters long!");
+        else resolve(name.split("").reverse().join(""));
+      })
+      .then(name => output.textContent = `Good day, ${name}!`)
+      .catch(err => output.textContent = err);
+    }
+
+    function squareNumber() {
+      const num = parseInt(document.getElementById("nameInput").value);
+
+      new Promise((resolve, reject) => {
+        if (isNaN(num)) reject("Please enter a valid number!");
+        else resolve(num * num);
+      })
+      .then(square => output.textContent = `${num} is ${square} when doubled.`)
+      .catch(err => output.textContent = err);
+    }
+
+    function cubeNumber() {
+      const num = parseInt(document.getElementById("nameInput").value);
+
+      new Promise((resolve, reject) => {
+        if (isNaN(num)) reject("Please enter a valid number!");
+        else setTimeout(() => resolve(num ** 3), 5000);
+      })
+      .then(cube => output.textContent = `${num} is ${cube} when cubed.`)
+      .catch(err => output.textContent = err);
+    }
+
+    let failCount = 0;
+    function checkNumberRange() {
+      const num = parseInt(document.getElementById("nameInput").value);
+
+      new Promise((resolve, reject) => {
+        if (num < 1 || num > 10 || isNaN(num)) reject();
+        else resolve(num);
+      })
+      .then(num => {
+        output.textContent = `Yes ${num} is between 1 and 10!`;
+        failCount = 0;
+      })
+      .catch(() => {
+        failCount++;
+        if (failCount >= 3)
+          output.textContent = "You already failed three times, so no chances anymore.";
+        else
+          output.textContent = `Invalid input! Try again. (${failCount}/3)`;
+      });
+    }
+  </script>
+</body>
+</html>
